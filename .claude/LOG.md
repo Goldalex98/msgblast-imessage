@@ -50,3 +50,8 @@ Older entries rotated 2026-11-28 (from 2026-11-12 12:00 ET — Phase 3 build ins
 - This fork now changes only for cutover notes. The app stays installed and paused, as the rollback.
 - Next is cutover, after HomeChat deploys its §7 changes. The runbooks are in the agent repo's `docs/runbooks/`.
 - Nothing has been sent. Nothing real has been read through the agent.
+
+## 2026-12-01 00:30 ET — critical cross-spawn CVE closed (PR #51)
+- cross-spawn 7.0.6 matched GHSA-ghv9-86vm-4v8m / CVE-2026-137199 (CVSS critical; the injection only applies on Windows when spawning batch files, so Linux exposure was low). The fix, 7.1.2, is within the existing `^7` range.
+- Lockfile bump in `prototypes/remotion-onboarding` (via execa; prototype tooling only). Linux gate (199 tests) and prototype `tsc --noEmit` passed. An OSV rescan showed no cross-spawn or critical findings.
+- Review (Neon): merge. CI green; merged as `c14bbb09d7`. The post-merge full suite on `main` (run 46581979010) first failed one native test, `WebServiceTests.testIdenticalEarlierTextIsNotTheNewSubmissionReceipt` (unrelated: lockfile-only change to a TS prototype); rerunning the failed job passed (attempt 2), so treated as a flake. Watch that test if it fails again.
