@@ -25,6 +25,7 @@ _The instrument panel: rewrite it in place, only ever describing now, on every s
 - Delete the `ImsgAgentProbe` row in Full Disk Access (left from the 2026-11-14 launchd probe, which was removed). Terminal keeps Full Disk Access and Automation → Messages, by his choice (2026-11-09); Claude Code's process also has Full Disk Access since 2026-11-14 for counts-only checks (his grant; he may switch it off).
 
 ## DONE
+- 2026-12-01 critical cross-spawn CVE-2026-137199 / GHSA-ghv9-86vm-4v8m (Windows-only batch-file injection) closed: PR #51 (merge `c14bbb09d7`) lockfile bump in `prototypes/remotion-onboarding` (via execa; prototype tooling only).
 - 2026-11-15 10:40 ET: the standalone agent built in `Goldalex98/imsg-companion` (plan Tasks 1–13), with runbooks for cutover, Stage U and Stage S. Installed idle on the MacBook: no token, sends off, Full Disk Access not yet granted.
 - 2026-11-15 08:40 ET: plan Task 1 (dependency proof) passed on the MacBook (LOG).
 - 2026-11-15 08:33 ET: PR #43 merged (`e59cbb7`, docs only): the agent plan, approved for inline execution.
